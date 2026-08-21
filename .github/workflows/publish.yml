@@ -12,6 +12,11 @@ on:
           - minor
           - major
         default: patch
+      dry_run:
+        description: 'Dry run (no commit, tag, push, or publish)'
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: publish
@@ -57,18 +62,22 @@ jobs:
           git config --global user.name "Expo CI"
           git config --global user.email "support+ci@expo.io"
 
+      # On a dry run the version is bumped only in the working tree,
+      # so there is no commit or tag to accidentally push.
       - name: Bump version and tag
-        run: npm version ${{ inputs.version }}
+        run: npm version ${{ inputs.version }} ${{ inputs.dry_run && '--no-git-tag-version' || '' }}
 
       - name: Push version commit and tag
+        if: ${{ !inputs.dry_run }}
         run: git push --follow-tags
 
       # Authenticates via OIDC trusted publishing — no token secret needed.
       # Provenance is generated automatically.
       - name: Publish to NPM
-        run: npm publish
+        run: npm publish ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Create GitHub Release
+        if: ${{ !inputs.dry_run }}
         run: gh release create "v$(node -p "require('./package.json').version")" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
