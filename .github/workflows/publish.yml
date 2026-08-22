@@ -34,6 +34,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # GITHUB_TOKEN cannot push the version commit to main
+          # (protected, PRs required); the bot account can bypass.
+          token: ${{ secrets.EXPO_BOT_PAT }}
 
       - name: Setup Yarn
         run: corepack enable
