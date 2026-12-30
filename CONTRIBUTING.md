@@ -2,10 +2,10 @@ We welcome contributions for bug fixes and are more conservative about changing 
 
 ### Setup
 
-This repo uses Node 24 and Yarn 4.
+This repo uses Node 26 and Yarn 4.
 
 - **Node**: with [mise](https://mise.jdx.dev), run `mise trust` once after checkout — mise refuses to read a new repo's `mise.toml` until you trust it. This is standard mise security behavior. Users of nvm or fnm get the same version from `.nvmrc`.
-- **Yarn**: run `corepack enable` once. Corepack then uses the exact Yarn version pinned in the `packageManager` field of `package.json`.
+- **Yarn**: run `npm install --global corepack` and `corepack enable` once, since Node 26 does not include Corepack. Corepack then uses the exact Yarn version pinned in the `packageManager` field of `package.json`.
 
 Then install dependencies with `yarn install`.
 
