@@ -1,4 +1,4 @@
-name: Publish to NPM
+name: Publish to npm
 
 on:
   workflow_dispatch:
@@ -95,7 +95,7 @@ jobs:
 
       # Authenticates via OIDC trusted publishing — no token secret needed.
       # Provenance is generated automatically.
-      - name: Publish to NPM
+      - name: Publish to npm
         run: npm publish ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Create GitHub Release
