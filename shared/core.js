@@ -111,7 +111,8 @@ const config = defineConfig({
     'no-useless-rename': 'warn',
     'no-useless-return': 'warn',
     'no-var': 'warn',
-    'no-void': 'warn',
+    // Allow `void promise;`, which marks a promise as not awaited for `no-floating-promises`
+    'no-void': ['warn', { allowAsStatement: true }],
     'no-with': 'warn',
     'object-shorthand': 'warn',
     'prefer-const': ['warn', { destructuring: 'all', ignoreReadBeforeAssign: true }],
