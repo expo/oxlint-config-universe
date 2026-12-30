@@ -20,7 +20,20 @@ const config = defineConfig({
     'typescript/no-confusing-non-null-assertion': 'warn',
     'typescript/no-confusing-void-expression': 'warn',
     'typescript/no-extra-non-null-assertion': 'warn',
-    'typescript/no-floating-promises': 'warn',
+    'typescript/no-floating-promises': [
+      'warn',
+      {
+        // The test runner waits for these promises
+        allowForKnownSafeCalls: [
+          {
+            from: 'package',
+            package: 'node:test',
+            // The last four are methods, such as `it.skip`
+            name: ['describe', 'it', 'suite', 'test', 'expectFailure', 'only', 'skip', 'todo'],
+          },
+        ],
+      },
+    ],
     'typescript/no-implied-eval': 'warn',
     'typescript/no-for-in-array': 'error',
     'typescript/no-meaningless-void-operator': 'warn',
