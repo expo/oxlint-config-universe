@@ -15,6 +15,14 @@ it(`allows TypeScript value and type declaration merging`, async () => {
   expect(results).toEqual([]);
 }, 20000);
 
+it(`allows void only as a statement`, async () => {
+  const results = await lintAsync(configFile, ['fixtures/void-operator.js']);
+  const voidMessages = results
+    .flatMap(({ messages }) => messages)
+    .filter(({ code }) => code === 'eslint(no-void)');
+  expect(voidMessages.map(({ labels }) => labels[0].span.line)).toEqual([3]);
+}, 20000);
+
 it(`lints with the default config`, async () => {
   const files = globSync(path.resolve(__dirname, 'fixtures/*all*'));
   const results = await lintAsync(configFile, files);
